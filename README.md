@@ -38,9 +38,6 @@ Customer-Segmentation-KMeans/
 ├── Customer_Segmentation_Result.csv
 ├── customer_segmentation.py
 ├── Customer_Segmentation_Report.pdf
-├── images/
-│   ├── elbow_method.png
-│   └── customer_segments.png
 │
 └── README.md
 ```
