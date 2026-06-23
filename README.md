@@ -38,7 +38,7 @@ Customer-Segmentation-KMeans/
 ├── Customer_Segmentation_Result.csv
 ├── customer_segmentation.py
 ├── Customer_Segmentation_Report.pdf
-│
+├── requirements.txt
 └── README.md
 ```
 
