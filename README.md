@@ -1,282 +1,74 @@
-# 🛍️ Customer Segmentation Using K-Means Clustering
+# Customer Segmentation with K-Means
 
-![Python](https://img.shields.io/badge/Python-3.11-blue?style=for-the-badge\&logo=python)
-![Scikit-Learn](https://img.shields.io/badge/Scikit--Learn-Clustering-orange?style=for-the-badge\&logo=scikit-learn)
-![Status](https://img.shields.io/badge/Status-Complete-success?style=for-the-badge)
-![Clusters](https://img.shields.io/badge/Optimal%20K-5-brightgreen?style=for-the-badge)
+Group 200 mall customers into five segments by age, annual income and spending score.
 
-> Customer segmentation using **K-Means Clustering** based on customer age, annual income, and spending behavior.
->
-> Built as part of the **SyntecxHub Data Science Track — Task 3**.
+This is an unsupervised-learning project from the SyntecxHub data science track (Task 3). It is a learning project on a small public dataset.
 
----
+## What it does
 
-## 📌 Project Overview
+`main.py` loads the Mall Customers dataset, standardises `Age`, `Annual Income (k$)` and `Spending Score (1-100)`, runs the elbow method over k = 1 to 10, fits K-Means with k = 5, profiles each cluster, plots the segments with their centroids, and saves the labelled data to `Customer_Segmentation_Result.csv`.
 
-This project applies **K-Means Clustering** to group mall customers into meaningful segments based on their demographic and spending characteristics.
+The elbow plot code is present but commented out in the script, so the choice of k = 5 is the author's reading of that plot, not something the script prints.
 
-The goal is to identify customer groups and provide actionable marketing recommendations that help businesses improve targeting, engagement, and revenue generation.
+## Results
 
-| Metric                      | Value                  |
-| --------------------------- | ---------------------- |
-| **Algorithm**               | K-Means Clustering     |
-| **Optimal K**               | 5                      |
-| **Silhouette Score**        | 0.4085                 |
-| **Davies-Bouldin Score**    | 0.8890                 |
-| **Calinski-Harabasz Score** | 123.4187               |
-| **Dataset**                 | Mall Customers Dataset |
-| **Samples**                 | 200 Customers          |
+Cluster quality on the scaled features (re-running `main.py` on the included data reproduces these):
 
----
+| Metric | Value |
+| --- | --- |
+| Silhouette score | 0.4085 |
+| Davies-Bouldin index | 0.8890 |
+| Calinski-Harabasz index | 123.4187 |
 
-## 📂 Project Structure
+Cluster profiles (means). The segment names are the author's interpretation, not model output. Cluster numbering can differ between scikit-learn versions.
 
-```text
-Customer-Segmentation-KMeans/
-│
-├── Mall_Customers.csv
-├── Customer_Segmentation_Result.csv
-├── customer_segmentation.py
-├── Customer_Segmentation_Report.pdf
-├── requirements.txt
-└── README.md
+| Cluster | Segment | Avg. age | Avg. income (k$) | Avg. spending score |
+| --- | --- | --- | --- | --- |
+| 0 | Older, moderate spenders | 55.3 | 47.6 | 41.7 |
+| 1 | High income, high spending | 32.9 | 86.1 | 81.5 |
+| 2 | Young, low income, high spending | 25.8 | 26.1 | 74.9 |
+| 3 | Young, mid income, moderate spending | 26.7 | 54.3 | 40.9 |
+| 4 | High income, low spending | 44.4 | 89.8 | 18.5 |
+
+Two PDF reports with the plots and the business write-up are in the repository: `Customer_Segmentation_Report_1.pdf` and `Customer_Segmentation_Report_2.pdf`.
+
+## Stack
+
+Python, pandas, NumPy, scikit-learn, matplotlib.
+
+## Repository layout
+
+```
+main.py                              full pipeline
+Mall_Customers.csv                   input data (200 customers)
+Customer_Segmentation_Result.csv     data with the assigned cluster
+Customer_Segmentation_Report_1.pdf   report
+Customer_Segmentation_Report_2.pdf   report
+requirements.txt
 ```
 
----
-
-## 🔄 Pipeline
-
-```text
-Load Dataset
-      ↓
-Select Features
-      ↓
-Feature Scaling
-      ↓
-Elbow Method
-      ↓
-K-Means Clustering
-      ↓
-Cluster Visualization
-      ↓
-Cluster Profiling
-      ↓
-Model Evaluation
-      ↓
-Business Recommendations
-```
-
----
-
-## ⚙️ Methodology
-
-### 1. Load Dataset
-
-```python
-data = pd.read_csv("Mall_Customers.csv")
-```
-
-### 2. Select Features
-
-```python
-features = data[
-    ['Age',
-     'Annual Income (k$)',
-     'Spending Score (1-100)']
-]
-```
-
-### 3. Feature Scaling
-
-```python
-scaler = StandardScaler()
-x = scaler.fit_transform(features)
-```
-
-### 4. Determine Optimal K
-
-The Elbow Method was used to identify the optimal number of clusters.
-
-```python
-for i in range(1,11):
-    kmeans = KMeans(
-        n_clusters=i,
-        random_state=42
-    )
-```
-
-Result:
-
-```text
-Optimal Number of Clusters = 5
-```
-
-### 5. Apply K-Means
-
-```python
-kmeans = KMeans(
-    n_clusters=5,
-    init='k-means++',
-    random_state=42
-)
-
-cluster_labels = kmeans.fit_predict(x)
-```
-
-### 6. Evaluate Clustering Performance
-
-```python
-silhouette_score(x, cluster_labels)
-davies_bouldin_score(x, cluster_labels)
-calinski_harabasz_score(x, cluster_labels)
-```
-
----
-
-## 📊 Results
-
-### Clustering Metrics
-
-| Metric                  | Score    |
-| ----------------------- | -------- |
-| Silhouette Score        | 0.4085   |
-| Davies-Bouldin Score    | 0.8890   |
-| Calinski-Harabasz Score | 123.4187 |
-
-### Interpretation
-
-* Silhouette Score indicates reasonably separated clusters.
-* Davies-Bouldin Index below 1 suggests compact and distinct clusters.
-* Calinski-Harabasz Score confirms good cluster quality.
-
----
-
-## 👥 Customer Segments
-
-### Cluster 0 — Older Conservative Customers
-
-* Average Age: 55.28
-* Average Income: 47.62k$
-* Spending Score: 41.71
-
-### Cluster 1 — VIP Customers
-
-* Average Age: 32.88
-* Average Income: 86.10k$
-* Spending Score: 81.53
-
-### Cluster 2 — Young Active Shoppers
-
-* Average Age: 25.77
-* Average Income: 26.12k$
-* Spending Score: 74.85
-
-### Cluster 3 — Moderate Customers
-
-* Average Age: 26.73
-* Average Income: 54.31k$
-* Spending Score: 40.91
-
-### Cluster 4 — High Income, Low Spending Customers
-
-* Average Age: 44.39
-* Average Income: 89.77k$
-* Spending Score: 18.48
-
----
-
-## 📈 Business Insights
-
-### VIP Customers
-
-* Premium memberships
-* Exclusive rewards
-* Personalized offers
-
-### High Income Low Spending Customers
-
-* Targeted promotions
-* Product recommendations
-* Retargeting campaigns
-
-### Young Active Shoppers
-
-* Student discounts
-* Social media campaigns
-* Bundle offers
-
-### Moderate Customers
-
-* Loyalty programs
-* Cross-selling opportunities
-
-### Older Conservative Customers
-
-* Family-oriented promotions
-* Long-term customer retention programs
-
----
-
-## 🚀 How to Run
-
-### 1. Clone the repository
+## Run it locally
 
 ```bash
-git clone https://github.com/YOUR_USERNAME/Customer-Segmentation-KMeans.git
-cd Customer-Segmentation-KMeans
-```
-
-### 2. Install dependencies
-
-```bash
+git clone https://github.com/MazenMohamed20/-Syntecxhub_Customer_Segmentation.git
+cd -Syntecxhub_Customer_Segmentation
 pip install -r requirements.txt
 ```
 
-### 3. Run the project
+`main.py` reads the data from an absolute Windows path on the author's machine (`E:\SYNTECXHUB\...`). Change that line to `Mall_Customers.csv` before running, then:
 
 ```bash
-python customer_segmentation.py
+python main.py
 ```
 
----
+The script opens matplotlib windows, so it needs a display.
 
-## 🧰 Tech Stack
+## Limitations
 
-* Python
-* Pandas
-* NumPy
-* Matplotlib
-* Scikit-Learn
+- 200 rows and three features. K-Means assumes roughly round clusters and the silhouette score of about 0.41 is moderate, not strong.
+- No stability check across seeds or values of k beyond the elbow method.
+- Hardcoded local path (see above).
 
----
+## Author
 
-## 📊 Visualizations
-
-* Elbow Method
-* Customer Segmentation Scatter Plot
-* Cluster Centroids Visualization
-
----
-
-## 🔮 Future Improvements
-
-* Apply Hierarchical Clustering
-* Compare multiple clustering algorithms
-* Use additional customer features
-* Build an interactive dashboard using Streamlit
-
----
-
-## 👤 Author
-
-**Mazen Mohamed**
-
-Data Science Trainee — SyntecxHub
-
-[![GitHub](https://img.shields.io/badge/GitHub-Profile-black?style=flat\&logo=github)](https://github.com/MazenMohamed20)
-
----
-
-## 📜 License
-
-This project is open-source and available under the MIT License.
+Mazen Mohamed Fayez, [@MazenMohamed20](https://github.com/MazenMohamed20)
