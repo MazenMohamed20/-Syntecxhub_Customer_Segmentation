@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="https://raw.githubusercontent.com/MazenMohamed20/MazenMohamed20/main/assets/8-repo-customer-segmentation.png" alt="customer-segmentation" width="100%">
+</p>
+
 # Customer Segmentation with K-Means
 
 Group 200 mall customers into five segments by age, annual income and spending score.
@@ -72,3 +76,4 @@ The script opens matplotlib windows, so it needs a display.
 ## Author
 
 Mazen Mohamed Fayez, [@MazenMohamed20](https://github.com/MazenMohamed20)
+
